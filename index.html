@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detailed Tailwind Portfolio Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="gen-root">
+    <header class="gen-header">
+      <h1>Portfolio Generator</h1>
+      <p class="muted">Build a professional portfolio and download a ready-to-host HTML (Tailwind CDN + custom styles)</p>
+    </header>
+
+    <section class="gen-grid">
+      <form id="generatorForm" class="form">
+        <fieldset>
+          <label>Name</label>
+          <input id="name" required placeholder="N Uday Kiran" />
+
+          <label>Tagline / Role</label>
+          <input id="role" placeholder="Aspiring Full Stack Developer" />
+
+          <label>Typewriter Roles (comma separated)</label>
+          <input id="roles" placeholder="Software Development Engineer, Full Stack Developer, Data Analyst" />
+
+          <label>Short Intro / About</label>
+          <textarea id="about" rows="3" placeholder="Short intro shown on hero & about section"></textarea>
+
+          <div class="inline-row">
+            <label>Email</label>
+            <input id="email" placeholder="you@example.com" />
+            <label>LinkedIn URL</label>
+            <input id="linkedin" placeholder="https://www.linkedin.com/in/..." />
+          </div>
+        </fieldset>
+
+        <fieldset class="multi-group">
+          <div class="group-header">
+            <h3>Education</h3>
+            <button type="button" id="addEdu" class="small">+ Add</button>
+          </div>
+          <div id="eduList" class="list"></div>
+        </fieldset>
+
+        <fieldset class="multi-group">
+          <div class="group-header">
+            <h3>Certifications / Training</h3>
+            <button type="button" id="addCert" class="small">+ Add</button>
+          </div>
+          <div id="certList" class="list"></div>
+        </fieldset>
+
+        <fieldset class="multi-group">
+          <div class="group-header">
+            <h3>Skill Categories (eg. Frontend)</h3>
+            <button type="button" id="addSkillCat" class="small">+ Add</button>
+          </div>
+          <div id="skillCatList" class="list"></div>
+          <p class="hint">For each category, enter comma separated skills (e.g. HTML, CSS, JS)</p>
+        </fieldset>
+
+        <fieldset class="multi-group">
+          <div class="group-header">
+            <h3>Projects</h3>
+            <button type="button" id="addProject" class="small">+ Add Project</button>
+          </div>
+          <div id="projectList" class="list"></div>
+          <p class="hint">Project fields: title, date range, skills (comma separated), bullets (one per line)</p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="primary">Generate Preview</button>
+          <button type="button" id="downloadBtn" class="primary ghost" disabled>⬇ Download Portfolio</button>
+        </div>
+      </form>
+
+      <section id="preview" class="preview">
+        <div id="previewContent" class="preview-inner empty">
+          <p class="muted">Generated preview will appear here — click <strong>Generate Preview</strong>.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
